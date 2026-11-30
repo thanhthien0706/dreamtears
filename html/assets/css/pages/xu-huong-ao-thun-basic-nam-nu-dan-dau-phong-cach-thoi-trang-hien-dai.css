@@ -1,0 +1,6 @@
+/* page-specific styles: xu-huong-ao-thun-basic-nam-nu-dan-dau-phong-cach-thoi-trang-hien-dai */
+.mypage-alo-ph-circle {border-color: #c20303;}
+					.mypage-alo-ph-circle-fill, .mypage-alo-phone span {background-color:#630000;}
+					.mypage-alo-ph-img-circle {background-color: #c20303;}.mypage-alo-phone:hover .mypage-alo-ph-circle {border-color: #cd5600;}
+					.mypage-alo-phone:hover .mypage-alo-ph-circle-fill, .mypage-alo-phone:hover span  {background-color:#cd5600;}
+					.mypage-alo-phone:hover .mypage-alo-ph-img-circle {background-color: #cd5600;}

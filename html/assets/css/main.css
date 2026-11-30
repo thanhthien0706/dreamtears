@@ -1,0 +1,136 @@
+/* main.css – overrides for the static build (loaded last) */
+
+/* hero banner: animated GIF replaced by an MP4 with the same box */
+.wpb_single_image video.vc_single_image-img { display: block; width: 100%; height: auto; max-width: 100%; }
+
+/* links whose target page is not part of the static build */
+a.is-unlinked { cursor: default; }
+a.is-unlinked.vc_gitem-link, a.is-unlinked.product-img { cursor: pointer; }
+/* add-to-cart / qty / carousel controls are anchors without href in the static build */
+a[role="button"], .owl-nav [role="button"] { cursor: pointer; }
+
+/* ---------------- lightbox (replaces fancybox / lightbox2) ---------------- */
+.st-lightbox {
+  position: fixed; inset: 0; z-index: 100000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(30, 30, 30, .92);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.st-lightbox.is-open { opacity: 1; visibility: visible; }
+.st-lb-figure { margin: 0; max-width: calc(100vw - 120px); max-height: calc(100vh - 80px); text-align: center; }
+.st-lb-figure img { max-width: 100%; max-height: calc(100vh - 110px); width: auto; height: auto; display: block; margin: 0 auto; box-shadow: 0 0 30px rgba(0,0,0,.4); }
+.st-lb-count { color: #ccc; font-size: 13px; margin-top: 10px; min-height: 18px; }
+.st-lightbox button {
+  position: absolute; background: rgba(0,0,0,.4); border: 0; color: #fff; cursor: pointer;
+  width: 44px; height: 44px; line-height: 44px; padding: 0; font-size: 28px; border-radius: 2px;
+  transition: background .2s;
+}
+.st-lightbox button:hover, .st-lightbox button:focus-visible { background: rgba(0,0,0,.75); }
+.st-lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.st-lb-close { top: 10px; right: 10px; font-size: 34px !important; }
+.st-lb-prev { left: 10px; top: 50%; margin-top: -22px; }
+.st-lb-next { right: 10px; top: 50%; margin-top: -22px; }
+.st-lightbox.is-single .st-lb-prev, .st-lightbox.is-single .st-lb-next { display: none; }
+body.st-lb-lock { overflow: hidden; }
+@media (max-width: 767px) {
+  .st-lb-figure { max-width: calc(100vw - 20px); }
+  .st-lb-prev, .st-lb-next { top: auto; bottom: 14px; margin-top: 0; }
+  .st-lb-prev { left: calc(50% - 54px); }
+  .st-lb-next { right: calc(50% - 54px); }
+}
+
+/* ---------------- cart & checkout (assets/js/cart.js) ---------------- */
+/* mini cart: the theme used mCustomScrollbar; a native scroll box with the same max height */
+.block-mini-cart .mini-cart-list { max-height: 260px; overflow-y: auto; overscroll-behavior: contain; }
+.block-mini-cart .p-name a { color: inherit; }
+/* WooCommerce keeps "Cập nhật giỏ hàng" disabled until a quantity changes */
+.woocommerce-cart-form button[name="update_cart"]:disabled { opacity: .5; cursor: not-allowed; }
+.woocommerce-cart-form .product-thumbnail img { width: 80px; height: auto; }
+/* province / district: the original used selectWoo (select2) – native selects with the same look */
+.woocommerce-checkout select.state_select, .woocommerce-checkout select.city_select {
+  width: 100%; height: 34px; padding: 0 30px 0 8px; border: 1px solid #ddd; border-radius: 0; background-color: #fff;
+  color: #444; font-size: 14px; line-height: 32px; -webkit-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #888 50%), linear-gradient(135deg, #888 50%, transparent 50%);
+  background-position: calc(100% - 14px) 15px, calc(100% - 10px) 15px; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+}
+.woocommerce-checkout .form-row.woocommerce-invalid select { border-color: #a00; }
+/* order received: how to send the order (no backend in the static build) */
+.dt-order-send { margin: 0 0 30px; padding: 20px 24px; border: 1px solid #e5e5e5; border-left: 4px solid #d20e26; background: #fafafa; }
+.dt-order-send h3 { margin: 0 0 10px; font-size: 18px; text-transform: uppercase; }
+.dt-order-send p { margin: 0 0 10px; }
+.dt-order-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.dt-order-actions .button { margin: 0 !important; background: #000 !important; color: #fff !important; border: 0; transition: background .3s; }
+.dt-order-actions .button:hover, .dt-order-actions .button:focus-visible { background: #d20e26 !important; }
+.dt-copy-status { margin: 10px 0 0 !important; color: #2e7d32; min-height: 1.4em; }
+.woocommerce-order .return-to-shop { margin-top: 20px; }
+
+/* ---------------- responsive desktop/tablet header (≥768px) ----------------
+ * The theme splits the header row 2/5 | 1/5 | 2/5, so below ~1500px the menu wraps ("LIÊN HỆ" on a
+ * second line), "Giỏ hàng 0đ" breaks into 3 lines, the search box shrinks to a 40px button (≤1170px)
+ * and 768–991px shows the phone header squeezed into a 25% column.
+ *  ≥1300px  : one row  – menu | logo (centred) | search + cart
+ *  768–1299 : two rows – logo | search + cart, then the menu centred on one line
+ *  <768px   : untouched (phone header + MENU toggle)
+ */
+@media (min-width: 768px) {
+  .vc_custom_1780565775202 {
+    display: grid !important; align-items: center; column-gap: 24px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "menu logo right";
+  }
+  .vc_custom_1780565775202::before, .vc_custom_1780565775202::after { content: none !important; display: none !important; }
+  .vc_custom_1780565775202 > .wpb_column { float: none !important; width: auto !important; min-width: 0; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(1) { grid-area: menu; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) { grid-area: logo; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) { grid-area: right; }
+  /* logo: drop the two empty side columns */
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) .vc_inner { display: flex; justify-content: center; margin: 0; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) .vc_inner::before,
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) .vc_inner::after { content: none; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) .vc_inner > .wpb_column { float: none; width: auto; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) .vc_inner > .wpb_column:not(:nth-child(2)) { display: none; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) img { width: clamp(96px, 8vw, 150px); height: auto; max-width: none; }
+  /* search + cart on one line */
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) .vc_inner { display: flex; align-items: center; gap: 24px; margin: 0; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) .vc_inner::before,
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) .vc_inner::after { content: none; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) .vc_inner > .wpb_column { float: none; width: auto; padding: 0; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) .vc_inner > .wpb_column:nth-child(1) { flex: 0 1 270px; min-width: 190px; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) .vc_inner > .wpb_column:nth-child(3) { display: none; }
+  .vc_custom_1780565775202 .search-form6 { position: relative; top: auto; right: auto; width: 100%; max-width: 270px; padding-right: 50px; }
+  .vc_custom_1780565775202 .search-form6 > input[type="submit"], .vc_custom_1780565775202 .search-form6::after { width: 50px; }
+  .block-wrap-cart .line1 { white-space: nowrap; }
+  /* menu on one line; item spacing shrinks with the viewport (20px at ≥1550px) */
+  #menu-menu-1 { display: flex; flex-wrap: nowrap; float: none; }
+  #menu-menu-1 > li { float: none; flex: 0 0 auto; }
+  #menu-menu-1 > li > a { white-space: nowrap; padding-left: clamp(8px, calc(10px + (100vw - 1300px) * .04), 20px);
+    padding-right: clamp(8px, calc(10px + (100vw - 1300px) * .04), 20px); }
+}
+@media (min-width: 768px) and (max-width: 1299px) {
+  .vc_custom_1780565775202 {
+    grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "logo right" "menu menu"; row-gap: 6px;
+  }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) { justify-self: end; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) img { width: 110px; }
+  #menu-menu-1 { justify-content: center; }
+  #menu-menu-1 > li > a { padding-left: clamp(8px, 1.4vw, 18px); padding-right: clamp(8px, 1.4vw, 18px); }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  /* tablets: use the desktop header (logo + search + cart) instead of the squeezed phone header */
+  .vc_custom_1780565775202 > .wpb_column.vc_hidden-sm { display: block !important; }
+  .vc_custom_1780566710376 { display: none !important; }
+}
+@media (min-width: 768px) {
+  /* the theme positions menu / search with fixed margins (40px -100px 0 30px, 45px 60px 0 0): let the grid centre them */
+  .vc_custom_1780565775202 > .wpb_column:nth-child(1) > .vc_column-inner { margin: 0 !important; padding-left: 30px; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(3) > .vc_column-inner { margin: 0 !important; padding-right: 30px; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) > .vc_column-inner { margin: 0 !important; padding: 8px 0 !important; }
+  /* cart: icon beside "Giỏ hàng / 0đ" at every width (visible on tablets too) */
+  .vc_custom_1780565775202 .block-wrap-cart { display: block !important; padding: 0 !important; }
+  .vc_custom_1780565775202 .block-wrap-cart > a { display: flex; align-items: center; gap: 8px; }
+  .vc_custom_1780565775202 .block-wrap-cart .icon { float: none; flex: 0 0 auto; }
+  .vc_custom_1780565775202 .block-wrap-cart .line1 { float: none; padding-right: 0; }
+}
+@media (min-width: 768px) and (max-width: 1299px) {
+  .vc_custom_1780565775202 > .wpb_column:nth-child(1) > .vc_column-inner { padding: 0 15px; }
+  .vc_custom_1780565775202 > .wpb_column:nth-child(2) > .vc_column-inner { padding-left: 30px !important; }
+}
